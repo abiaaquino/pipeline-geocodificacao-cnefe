@@ -1,0 +1,5 @@
+# ignorar dados pesados
+data/
+notebooks/
+__pycache__/
+.env
