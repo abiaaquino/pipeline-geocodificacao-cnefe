@@ -1,0 +1,8 @@
+data/
+output/
+notebooks/
+.git/
+.venv/
+.vscode/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,3 @@
+base de busca: 107 linhas
+CNEFE dos municípios da busca carregado
+métricas: {'total': 107, 'por_status': {'encontrado': 54, 'ambiguo': 40, 'nao_encontrado': 13}, 'por_nivel': {'numero_proximo': 33, 'logradouro': 24, 'localidade': 20, 'numero_exato': 16, 'nenhum': 13, 'cep': 1}}

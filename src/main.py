@@ -16,7 +16,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s",
 
 def main():
     SAIDA.mkdir(exist_ok=True)
-    logging.getLogger().addHandler(logging.FileHandler(SAIDA / "execucao.log", mode="w"))
+    logging.getLogger().addHandler(logging.FileHandler(SAIDA / "execucao.log", mode="w", encoding="utf-8"))
 
     converter_cnefe()
 
