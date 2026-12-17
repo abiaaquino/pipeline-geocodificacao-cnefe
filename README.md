@@ -41,6 +41,23 @@ comparo pelos 6 primeiros. Os passos são:
    mesmo setor, o status é `encontrado`. Se estão em setores diferentes, é `ambiguo`. Se nada
    passou, é `nao_encontrado`.
 
+Em resumo, o caminho de cada endereço:
+
+```mermaid
+flowchart TD
+    A[Endereço da busca] --> B[Normaliza o texto]
+    B --> C[Filtra os endereços do município]
+    C --> D{Rua achada?<br/>similaridade 85 ou mais}
+    D -- sim --> E[Afina por CEP útil e por bairro]
+    E --> F[Número exato?<br/>senão, o mais próximo]
+    F --> H{Quantos setores sobraram?}
+    D -- não --> G[Tenta o CEP útil,<br/>depois só o bairro]
+    G -- serviu --> H
+    G -- nada serve --> N[nao_encontrado]
+    H -- um só --> ENC[encontrado]
+    H -- mais de um --> AMB[ambiguo]
+```
+
 Dois exemplos reais da base:
 - `RUA SERGIO BOMFIM, 332` (município 290320): no CNEFE a rua se chama `SERGIO BONFIM`. A
   similaridade é 92,3, acima do corte, e o número 332 existe. Resultado: `encontrado`, nível
